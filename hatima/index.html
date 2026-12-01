@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>חתימה על הסכם שכירות</title>
+<style>
+  :root{--bg:#f3f3f5;--card:#fff;--ink:#141414;--mut:#5b5b62;--line:#d9d9de;--ok:#0f7a4a;--warn:#8a5a00;--bad:#9b1c1c}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){--bg:#111214;--card:#1c1d21;--ink:#f2f2f4;--mut:#a7a7b0;--line:#34353b;--ok:#4fc38a;--warn:#e3b35f;--bad:#f08a8a}
+  }
+  :root[data-theme="dark"]{--bg:#111214;--card:#1c1d21;--ink:#f2f2f4;--mut:#a7a7b0;--line:#34353b;--ok:#4fc38a;--warn:#e3b35f;--bad:#f08a8a}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;overflow-x:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Arial,"Helvetica Neue",sans-serif;font-size:16px;line-height:1.6;padding-bottom:96px}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+  .kick{font-size:12px;letter-spacing:.5px;color:var(--mut)}
+  h1{font-size:22px;line-height:1.3;margin:6px 0 12px}
+  h2{font-size:18px;margin:0 0 12px}
+  h3{font-size:15px;margin:18px 0 8px}
+  .facts{margin:0;display:grid;gap:8px}
+  .facts div{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+  .facts dt{color:var(--mut);min-width:96px;font-size:14.5px}
+  .facts dd{margin:0;font-weight:600;font-size:15px}
+  .who{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+  .who b{font-size:17px}
+  .contract{font-size:16px;line-height:1.7;overflow-wrap:anywhere;word-break:break-word}
+  .contract img,.contract table{max-width:100%}
+  .contract table{display:block;overflow-x:auto}
+  .pdfLink{margin:12px 0 0;font-size:14.5px}
+  a{color:var(--ink)}
+  .confirms{margin:0;padding:0 20px 0 0;font-size:15.5px}
+  .confirms li{margin-bottom:9px;line-height:1.6}
+  .padwrap{position:relative;margin-top:4px}
+  canvas#pad{display:block;width:100%;height:200px;background:#fff;border:1.5px dashed #9a9aa2;border-radius:12px;touch-action:none;-webkit-user-select:none;user-select:none;cursor:crosshair}
+  canvas#pad.inked{border-style:solid;border-color:#141414}
+  .padhint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8d8d95;font-size:15px;pointer-events:none}
+  .padbar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px}
+  .sigName{color:var(--mut);font-size:14px}
+  .link{background:none;border:none;color:var(--mut);font-size:15px;text-decoration:underline;cursor:pointer;padding:10px 6px;min-height:44px;font-family:inherit}
+  .msg{min-height:22px;margin:12px 0 4px;font-size:14.5px;color:var(--warn)}
+  .msg.bad{color:var(--bad)}
+  button.go,button.btn2,a.btn2{display:block;width:100%;min-height:54px;border:none;border-radius:12px;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none;padding:14px}
+  button.go{background:var(--ink);color:var(--card);margin-top:6px}
+  button.go:disabled{opacity:.45;cursor:not-allowed}
+  button.btn2{background:var(--card);color:var(--ink);border:1.5px solid var(--line);margin-top:10px}
+  .fab{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:54px;border:none;border-radius:12px;background:var(--ink);color:var(--card);font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:5}
+  .fab[hidden]{display:none}
+  .result{text-align:center;padding:30px 20px}
+  .result .mark{width:58px;height:58px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px}
+  .result h2{margin:0 0 10px}
+  .result p{color:var(--mut);margin:0 0 8px;font-size:15px}
+  .stamp{margin:16px 0 4px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mut);line-height:1.8}
+  .small{font-size:14px}
+  .hidden{display:none!important}
+  @media (max-width:360px){h1{font-size:20px}canvas#pad{height:180px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="card" id="intro">
+    <div class="kick">הסכם שכירות</div>
+    <h1>הסכם שכירות דירת מגורים</h1>
+    <dl class="facts">
+      <div id="propRow" class="hidden"><dt>הנכס</dt><dd id="property"></dd></div>
+      <div><dt>תקופה</dt><dd>01/09/2026 – 31/08/2027</dd></div>
+      <div><dt>דמי שכירות</dt><dd>2,200 ש"ח לחודש</dd></div>
+    </dl>
+    <div class="who hidden" id="who"></div>
+  </header>
+
+  <section class="card hidden" id="badSec" role="alert">
+    <h2 id="badTitle"></h2>
+    <p id="badText" class="msg"></p>
+    <button class="btn2 hidden" id="retryStatus" type="button">ניסיון נוסף</button>
+  </section>
+
+  <section class="card result hidden" id="resultSec" aria-live="polite"></section>
+
+  <section class="card hidden" id="contractSec">
+    <h2>החוזה המלא</h2>
+    <div class="contract" id="contract"></div>
+  </section>
+
+  <section class="card hidden" id="signSec">
+    <h2>בחתימתי אני מאשר/ת</h2>
+    <ol class="confirms" id="confirms"></ol>
+    <h3>חתימה</h3>
+    <div class="padwrap">
+      <canvas id="pad" aria-label="לוח חתימה"></canvas>
+      <div class="padhint" id="padHint">חתום כאן באצבע</div>
+    </div>
+    <div class="padbar">
+      <span class="sigName" id="sigName"></span>
+      <button class="link" id="clr" type="button">ניקוי</button>
+    </div>
+    <p class="msg" id="signMsg" role="status" aria-live="polite"></p>
+    <button class="go" id="save" type="button" disabled>חתימה ושמירה</button>
+    <button class="btn2 hidden" id="retry" type="button">ניסיון נוסף</button>
+  </section>
+
+</main>
+
+<button class="fab hidden" id="toSign" type="button">לחתימה ↓</button>
+
+<script>
+(function(){
+  'use strict';
+  var FN = 'https://cmsusfmwjtpfewbydzpi.supabase.co/functions/v1/hoze-sign';
+  var CODE_RE = /^[A-Za-z0-9_-]{16,64}$/;
+  var confirms = [];
+  var $ = function(id){ return document.getElementById(id); };
+  var code = (new URLSearchParams(location.search).get('k') || '').trim();
+  var st = { name: '', role: '' };
+  var attemptId = null, contractSha = null, busy = false;
+  var strokes = [], cur = null, drawing = false, W = 0, H = 0, DPR = 1, fitTries = 0;
+  var pad = $('pad'), ctx = pad.getContext('2d');
+  var inSign = false, signShown = false;
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(iso){
+    try { return new Date(iso).toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem',
+      day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+    catch(e){ return String(iso || ''); }
+  }
+  function randomId(){
+    var a = new Uint8Array(12); crypto.getRandomValues(a);
+    return Array.prototype.map.call(a, function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
+  }
+  function sha256Hex(text){
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
+    });
+  }
+  function api(body, ms){
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, ms || 30000);
+    return fetch(FN, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body), signal: ctrl.signal, cache: 'no-store',
+      credentials: 'omit', referrerPolicy: 'no-referrer'
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){ return { status: r.status, data: j || {} }; });
+    }).finally(function(){ clearTimeout(timer); });
+  }
+
+  function hide(el, yes){ el.classList.toggle('hidden', !!yes); }
+  function showOnly(which){
+    hide($('intro'), false);
+    hide($('badSec'), which !== 'bad');
+    hide($('resultSec'), which !== 'result');
+    hide($('contractSec'), which !== 'sign');
+    hide($('signSec'), which !== 'sign');
+    signShown = which === 'sign';
+    updateFab();
+  }
+  function updateFab(){ hide($('toSign'), !(signShown && !inSign)); }
+
+  function showBad(title, text, canRetry){
+    showOnly('bad');
+    $('badTitle').textContent = title;
+    $('badText').textContent = text;
+    hide($('retryStatus'), !canRetry);
+  }
+
+  function showResult(name, signedAt, ref, already){
+    showOnly('result');
+    var box = $('resultSec');
+    box.innerHTML =
+      '<div class="mark">✓</div>' +
+      '<h2>' + (already ? 'כבר נחתם' : 'החתימה נשמרה, אין צורך לשלוח כלום') + '</h2>' +
+      '<p>' + (already
+        ? 'ההסכם כבר נחתם על ידך. אין צורך לחתום שוב.'
+        : 'תודה, ' + esc(name || st.name) + '. החתימה והתאריך נשמרו אצלנו.') + '</p>' +
+      '<div class="stamp">תאריך: ' + esc(fmt(signedAt)) + ' (שעון ישראל)<br>אסמכתא: ' + esc(ref || '') + '</div>';
+    window.scrollTo(0, 0);
+  }
+
+  // ————— לוח החתימה —————
+  function fit(){
+    var r = pad.getBoundingClientRect();
+    if (r.width < 60 || r.height < 40) {
+      if (fitTries++ < 40) setTimeout(fit, 120);
+      return false;
+    }
+    var dp = window.devicePixelRatio || 1;
+    var w = Math.round(r.width * dp), h = Math.round(r.height * dp);
+    if (pad.width !== w) pad.width = w;
+    if (pad.height !== h) pad.height = h;
+    W = r.width; H = r.height; DPR = dp;
+    redraw();
+    return true;
+  }
+  function redraw(){
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
+    strokes.forEach(function(s){
+      if (s.length === 1) {
+        ctx.beginPath(); ctx.fillStyle = '#111';
+        ctx.arc(s[0].x * W, s[0].y * H, 1.3, 0, Math.PI * 2); ctx.fill(); return;
+      }
+      ctx.beginPath(); ctx.moveTo(s[0].x * W, s[0].y * H);
+      for (var i = 1; i < s.length; i++) ctx.lineTo(s[i].x * W, s[i].y * H);
+      ctx.stroke();
+    });
+    pad.classList.toggle('inked', strokes.length > 0);
+    $('padHint').style.display = strokes.length ? 'none' : '';
+    updateSave();
+  }
+  // חתימה אמיתית = אורך קו מספיק ורוחב מספיק. נקודה או קו זעיר לא נחשבים.
+  function inkOK(){
+    var len = 0, minx = 1e9, maxx = -1e9, pts = 0;
+    strokes.forEach(function(s){
+      s.forEach(function(p, i){
+        var x = p.x * W;
+        if (x < minx) minx = x; if (x > maxx) maxx = x; pts++;
+        if (i > 0) len += Math.hypot((p.x - s[i-1].x) * W, (p.y - s[i-1].y) * H);
+      });
+    });
+    return pts > 0 && len >= 120 && (maxx - minx) >= 60;
+  }
+  function updateSave(){
+    $('save').disabled = busy || !inkOK();
+  }
+  function pt(e){
+    var r = pad.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / W, y: (e.clientY - r.top) / H };
+  }
+  pad.addEventListener('pointerdown', function(e){
+    if (!W && !fit()) return;
+    e.preventDefault();
+    try { pad.setPointerCapture(e.pointerId); } catch(err) {}
+    drawing = true; cur = [pt(e)]; strokes.push(cur); redraw();
+  });
+  pad.addEventListener('pointermove', function(e){
+    if (!drawing) return;
+    e.preventDefault();
+    cur.push(pt(e)); redraw();
+  });
+  function endStroke(){ drawing = false; cur = null; updateSave(); }
+  pad.addEventListener('pointerup', endStroke);
+  pad.addEventListener('pointercancel', endStroke);
+  $('clr').addEventListener('click', function(){ strokes = []; redraw(); });
+
+  window.addEventListener('resize', function(){ fit(); });
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 250); });
+
+  // ————— שמירה —————
+  function setMsg(text, bad){
+    var m = $('signMsg'); m.textContent = text; m.classList.toggle('bad', !!bad);
+  }
+  function save(){
+    if (busy || !inkOK() || !contractSha) return;
+    var png = pad.toDataURL('image/png');
+    if (!attemptId) attemptId = randomId();
+    busy = true; updateSave();
+    $('save').textContent = 'שומר…';
+    $('save').disabled = true;
+    hide($('retry'), true);
+    setMsg('');
+    api({ action: 'sign', code: code, png: png, contract_sha256: contractSha, attempt_id: attemptId }, 30000)
+      .then(function(res){
+        busy = false;
+        var d = res.data || {};
+        $('save').textContent = 'חתימה ושמירה';
+        if (res.status === 200 && d.ok === true) return showResult(d.name, d.signed_at, d.ref, false);
+        if (res.status === 409 && d.already === true) return showResult(d.name, d.signed_at, d.ref, true);
+        if (res.status === 403) return showBad('הקישור לא תקין', 'הקוד כבר לא מוכר. בקש מהמשכיר קישור חדש.', false);
+        throw new Error('server');
+      })
+      .catch(function(){
+        busy = false;
+        $('save').textContent = 'חתימה ושמירה';
+        $('save').disabled = true;
+        setMsg('החתימה לא נשמרה: אין חיבור או שהשרת לא ענה. החתימה שלך עדיין על המסך. לחץ "ניסיון נוסף".', true);
+        hide($('retry'), false);
+      });
+  }
+  $('save').addEventListener('click', save);
+  $('retry').addEventListener('click', save);
+
+  $('retryStatus').addEventListener('click', start);
+  $('toSign').addEventListener('click', function(){
+    $('signSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){
+      inSign = es[0].isIntersecting; updateFab();
+    }, { threshold: 0.2 }).observe($('signSec'));
+  }
+
+  // ————— הפעלה —————
+  function showSign(){
+    showOnly('sign');
+    $('who').innerHTML = 'מיועד לחתימת <b>' + esc(st.name) + '</b> · ' + esc(st.role);
+    hide($('who'), false);
+    $('sigName').textContent = 'חתימת ' + st.name;
+    var ol = $('confirms'); ol.innerHTML = '';
+    confirms.forEach(function(t){ var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+    fit();
+    updateSave();
+  }
+
+  // נוסח החוזה והאישורים נטענים מהשרת, רק לקוד תקין. ה-SHA מחושב מהטקסט שהגיע ונבדק מול השרת.
+  function loadContract(){
+    api({ action: 'contract', code: code }, 30000).then(function(res){
+      var d = res.data || {};
+      if (res.status === 403) return showBad('הקישור לא תקין', 'הקוד בקישור לא מוכר. בקש מהמשכיר קישור חדש.', false);
+      if (res.status !== 200 || d.ok !== true || typeof d.html !== 'string' || !d.html || !Array.isArray(d.confirms)) throw new Error('contract');
+      return sha256Hex(d.html).then(function(h){
+        if (h !== d.sha256) throw new Error('sha');
+        $('contract').innerHTML = d.html;
+        if (d.property) { $('property').textContent = d.property; hide($('propRow'), false); }
+        confirms = d.confirms;
+        contractSha = h;
+        showSign();
+      });
+    }).catch(function(){
+      showBad('לא הצלחנו לטעון את החוזה', 'בדוק את החיבור לאינטרנט ונסה שוב.', true);
+    });
+  }
+
+  function start(){
+    hide($('retryStatus'), true);
+    if (!CODE_RE.test(code)) {
+      showBad('הקישור חסר או שגוי', 'בקש מהמשכיר קישור חדש.', false);
+      return;
+    }
+    api({ action: 'status', code: code }, 20000).then(function(res){
+      var d = res.data || {};
+      if (res.status === 403) return showBad('הקישור לא תקין', 'הקוד בקישור לא מוכר. בקש מהמשכיר קישור חדש.', false);
+      if (res.status !== 200 || d.ok !== true) throw new Error('status');
+      st.name = d.name; st.role = d.role;
+      if (d.signed === true) {
+        $('who').innerHTML = 'מיועד לחתימת <b>' + esc(d.name) + '</b> · ' + esc(d.role);
+        hide($('who'), false);
+        return showResult(d.name, d.signed_at, d.ref, true);
+      }
+      loadContract();
+    }).catch(function(){
+      showBad('לא הצלחנו להתחבר', 'בדוק את החיבור לאינטרנט ונסה שוב.', true);
+    });
+  }
+
+  // אם ההצפנה הנדרשת לא זמינה, לא מציגים לוח חתימה שאי אפשר לשמור
+  if (!crypto || !crypto.subtle) {
+    showBad('הדפדפן לא תומך', 'פתח את הקישור בדפדפן אחר (Chrome או Safari).', false);
+    return;
+  }
+  start();
+})();
+</script>
+</body>
+</html>
